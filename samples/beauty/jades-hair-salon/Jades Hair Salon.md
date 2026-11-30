@@ -1,6 +1,6 @@
 [Skip to content](#main)
 
-[Jane’s Hair Salon](#top)
+[Jade’s Hair Salon](#top)
 
 - [Services](#services)
 - [Colour](#colour)
@@ -10,7 +10,7 @@
 
 # Considered cuts and colour in Cape Town.
 
-Jane's Hair Salon is a hair salon in Cape Town for cutting, colour, styling and bridal hair. Each appointment begins with a conversation about the hair you have and how you want to wear it.
+Jade's Hair Salon is a hair salon in Cape Town for cutting, colour, styling and bridal hair. Each appointment begins with a conversation about the hair you have and how you want to wear it.
 
 [Book a visit](#visit) [See the services](#services)
 
@@ -95,10 +95,10 @@ Demo form. Nothing is sent.
 
 This is a design concept, so your request has not gone anywhere. On the live site it would reach the salon.
 
-[Jane’s Hair Salon](#top)
+[Jade’s Hair Salon](#top)
 
 - [Services](#services)
 - [Colour](#colour)
 - [Visit](#visit)
 
-Design concept prepared for Jane’s Hair Salon by Website by Design. Sample content.
+Design concept prepared for Jade’s Hair Salon by Website by Design. Sample content.
