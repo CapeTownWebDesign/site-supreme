@@ -1,6 +1,6 @@
 [Skip to content](#main)
 
-[Allena’s Hair Salon](#top)
+[Jane’s Hair Salon](#top)
 
 - [Services](#services)
 - [Colour](#colour)
@@ -8,9 +8,9 @@
 
 [Book a visit](#visit)
 
-# Considered cuts and colour in Somerset West.
+# Considered cuts and colour in Cape Town.
 
-Allena’s Hair Salon is a hair salon in Somerset West for cutting, colour, styling and bridal hair. Each appointment begins with a conversation about the hair you have and how you want to wear it.
+Jane's Hair Salon is a hair salon in Cape Town for cutting, colour, styling and bridal hair. Each appointment begins with a conversation about the hair you have and how you want to wear it.
 
 [Book a visit](#visit) [See the services](#services)
 
@@ -20,7 +20,7 @@ Try a shade on the mirror
 
 1Level 1, black 2Level 2, darkest brown 3Level 3, dark brown 4Level 4, medium brown 5Level 5, light brown 6Level 6, dark blonde 7Level 7, medium blonde 8Level 8, light blonde 9Level 9, very light blonde 10Level 10, lightest blonde
 
-## Hair services in Somerset West
+## Hair services in Cape Town
 
 Book one service or combine them into a single visit. Every plan is built around your hair, not a fixed menu.
 
@@ -69,7 +69,7 @@ Tell us what you have in mind and when suits you, and the salon will get back to
 
 Salon
 
-Somerset West, Western Cape
+Cape Town, Western Cape
 
 Phone
 
@@ -95,10 +95,10 @@ Demo form. Nothing is sent.
 
 This is a design concept, so your request has not gone anywhere. On the live site it would reach the salon.
 
-[Allena’s Hair Salon](#top)
+[Jane’s Hair Salon](#top)
 
 - [Services](#services)
 - [Colour](#colour)
 - [Visit](#visit)
 
-Design concept prepared for Allena’s Hair Salon by Website by Design. Sample content.
+Design concept prepared for Jane’s Hair Salon by Website by Design. Sample content.
