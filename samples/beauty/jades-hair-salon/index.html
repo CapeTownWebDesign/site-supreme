@@ -23,7 +23,7 @@
   {"@context":"https://schema.org","@type":"HairSalon","name":"Jade's Hair Salon","description":"Cuts, colour, blow-dries, treatments and bridal hair in Cape Town.","address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressRegion":"Western Cape","addressCountry":"ZA"},"areaServed":"Cape Town"}
   </script>
 
-  <script src="js/strands.js" defer></script>
+  <script src="js/hero-video.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
@@ -82,14 +82,24 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <canvas class="hero-canvas" id="hero-back" aria-hidden="true"></canvas>
+    <!-- Decorative background film. No autoplay attribute: js/hero-video.js starts it
+         unless the visitor prefers reduced motion or has Data Saver on, so they see the poster. -->
+    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <button class="video-toggle" id="video-toggle" type="button" aria-controls="hero-video" hidden>
+      <svg class="size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect class="icon-pause" x="2" y="1.5" width="2.6" height="9"/><rect class="icon-pause" x="7.4" y="1.5" width="2.6" height="9"/><path class="icon-play" d="M3 1.5v9l7.5-4.5z"/></svg>
+      <span class="video-toggle-label">Pause video</span>
+    </button>
 
     <div class="wrap relative z-[1] flex flex-col justify-end gap-[clamp(2.5rem,7vh,5rem)] pt-[clamp(3rem,12vh,7rem)]">
       <div class="hero-copy grid justify-items-start gap-8">
         <p class="hero-lede">Considered cuts and colour in Cape Town.</p>
         <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
           <a class="btn btn-light" href="#book">Book an appointment</a>
-          <a class="link" href="#colour">Try a colour on the mirror</a>
+          <a class="link" href="#services">See the services</a>
         </div>
       </div>
 
@@ -98,9 +108,6 @@
         <span class="sr-only">Jade's Hair Salon</span>
       </h1>
     </div>
-
-    <!-- A few strands are drawn on this front layer so they fall across the wordmark -->
-    <canvas class="hero-canvas hero-canvas--front" id="hero-front" aria-hidden="true"></canvas>
   </section>
 
   <!-- ============ SERVICES ============ -->
@@ -141,37 +148,30 @@
     </div>
   </section>
 
-  <!-- ============ COLOUR STUDIO ============ -->
+  <!-- ============ COLOUR ============ -->
   <section class="section bg-night text-night-ink" id="colour" aria-labelledby="colour-title">
-    <div class="wrap grid items-center gap-16 split:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] split:gap-24">
-      <figure class="m-0 w-[min(100%,440px)] justify-self-center p-3" aria-label="Illustration of hair in a salon mirror, in the level you choose">
-        <div class="glass" id="glass">
-          <canvas class="absolute inset-0 block size-full" id="strands" aria-hidden="true"></canvas>
-        </div>
-        <figcaption class="readout" id="shade-caption" aria-live="polite">Level 8, light blonde</figcaption>
-      </figure>
-
-      <div class="grid min-w-0 gap-6">
+    <div class="wrap grid items-center gap-14 split:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] split:gap-24">
+      <div class="grid min-w-0 justify-items-start gap-6">
         <h2 id="colour-title">Colour is measured in levels.</h2>
         <p class="max-w-[34rem] text-night-soft">Hair colour sits on a scale from 1, the darkest black, to 10, the lightest blonde. A colourist starts at the level your hair is now, agrees the level you want, and plans the steps between.</p>
         <p class="max-w-[34rem] text-night-soft">A move of more than a few levels is often spread over several visits, which keeps your hair in good condition along the way.</p>
-
-        <fieldset class="mt-6 min-w-0">
-          <legend class="mb-6 text-[0.95rem] text-night-soft">Choose a level to see it on the mirror</legend>
-          <div class="grid grid-cols-10 gap-[clamp(4px,0.8vw,10px)] pt-3">
-            <label class="level" style="--sw:#1B1416"><input class="level-input" type="radio" name="shade" value="1" data-hex="#1B1416" data-name="black"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">1</span><span class="sr-only">Level 1, black</span></label>
-            <label class="level" style="--sw:#2C1D1A"><input class="level-input" type="radio" name="shade" value="2" data-hex="#2C1D1A" data-name="darkest brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">2</span><span class="sr-only">Level 2, darkest brown</span></label>
-            <label class="level" style="--sw:#422A20"><input class="level-input" type="radio" name="shade" value="3" data-hex="#422A20" data-name="dark brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">3</span><span class="sr-only">Level 3, dark brown</span></label>
-            <label class="level" style="--sw:#5E3C2A"><input class="level-input" type="radio" name="shade" value="4" data-hex="#5E3C2A" data-name="medium brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">4</span><span class="sr-only">Level 4, medium brown</span></label>
-            <label class="level" style="--sw:#7C5638"><input class="level-input" type="radio" name="shade" value="5" data-hex="#7C5638" data-name="light brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">5</span><span class="sr-only">Level 5, light brown</span></label>
-            <label class="level" style="--sw:#8F6A41"><input class="level-input" type="radio" name="shade" value="6" data-hex="#8F6A41" data-name="dark blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">6</span><span class="sr-only">Level 6, dark blonde</span></label>
-            <label class="level" style="--sw:#B8915A"><input class="level-input" type="radio" name="shade" value="7" data-hex="#B8915A" data-name="medium blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">7</span><span class="sr-only">Level 7, medium blonde</span></label>
-            <label class="level" style="--sw:#D2B27A"><input class="level-input" type="radio" name="shade" value="8" data-hex="#D2B27A" data-name="light blonde" checked><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">8</span><span class="sr-only">Level 8, light blonde</span></label>
-            <label class="level" style="--sw:#E4CC9A"><input class="level-input" type="radio" name="shade" value="9" data-hex="#E4CC9A" data-name="very light blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">9</span><span class="sr-only">Level 9, very light blonde</span></label>
-            <label class="level" style="--sw:#F0E2BC"><input class="level-input" type="radio" name="shade" value="10" data-hex="#F0E2BC" data-name="lightest blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">10</span><span class="sr-only">Level 10, lightest blonde</span></label>
-          </div>
-        </fieldset>
+        <a class="link" href="#book">Book a colour consultation</a>
       </div>
+      <figure class="m-0 min-w-0">
+        <ol class="grid grid-cols-10 gap-[clamp(4px,0.8vw,10px)]">
+          <li class="level" style="--sw:#1B1416"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">1</span><span class="sr-only">Level 1, black</span></li>
+          <li class="level" style="--sw:#2C1D1A"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">2</span><span class="sr-only">Level 2, darkest brown</span></li>
+          <li class="level" style="--sw:#422A20"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">3</span><span class="sr-only">Level 3, dark brown</span></li>
+          <li class="level" style="--sw:#5E3C2A"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">4</span><span class="sr-only">Level 4, medium brown</span></li>
+          <li class="level" style="--sw:#7C5638"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">5</span><span class="sr-only">Level 5, light brown</span></li>
+          <li class="level" style="--sw:#8F6A41"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">6</span><span class="sr-only">Level 6, dark blonde</span></li>
+          <li class="level" style="--sw:#B8915A"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">7</span><span class="sr-only">Level 7, medium blonde</span></li>
+          <li class="level" style="--sw:#D2B27A"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">8</span><span class="sr-only">Level 8, light blonde</span></li>
+          <li class="level" style="--sw:#E4CC9A"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">9</span><span class="sr-only">Level 9, very light blonde</span></li>
+          <li class="level" style="--sw:#F0E2BC"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">10</span><span class="sr-only">Level 10, lightest blonde</span></li>
+        </ol>
+        <figcaption class="mt-6 text-[0.95rem] text-night-soft">Natural levels, from 1 (black) to 10 (lightest blonde).</figcaption>
+      </figure>
     </div>
   </section>
 

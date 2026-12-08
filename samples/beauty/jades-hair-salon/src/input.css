@@ -6,14 +6,14 @@
    Build:  npm run build   ->  css/styles.css   (commit the compiled file)
    Watch:  npm run dev
 
-   Concept: a fashion-house masthead. The hero is black, with long hair
-   (drawn live on canvas) falling across a wide-set JADE'S wordmark the way
-   a model's hair crosses a magazine title. Everything after it is quiet:
-   white editorial sections, one black colour studio, black footer.
+   Concept: a fashion-house masthead. The hero is a full-bleed film of
+   freshly styled hair in the wind (media/hero.mp4), with a wide-set
+   JADE'S wordmark over it like a magazine title. Everything after it is
+   quiet: white editorial sections, one black colour band, black footer.
 
    Palette is taken from hair itself: the champagne accent is level 8
-   (light blonde) on the colour scale used in the colour studio.
-   Arches (mirror, tresses, logo) and pill buttons repeat one shape.
+   (light blonde) on the colour scale shown in the colour band.
+   Arches (tresses, logo) and pill buttons repeat one shape.
 
    File map
      1. Colour tokens ........ plain CSS variables, light + dark
@@ -43,8 +43,6 @@
   --night-line: #2A2724;
 
   --champagne: #D2B27A;   /* level 8, light blonde */
-  --mirror-dark: #16130F; /* mirror glass behind light shades */
-  --mirror-light: #E9E3D9;/* mirror glass behind dark shades */
 
   --header-h: 4.5rem;
 }
@@ -210,19 +208,42 @@
     @apply relative isolate grid overflow-hidden bg-night text-night-ink;
     min-height: max(38rem, calc(100svh - var(--header-h)));
   }
-  .hero-canvas {
-    @apply absolute inset-0 block size-full pointer-events-none;
-    /* Mobile: hair fades behind the headline, returns over the wordmark */
-    -webkit-mask-image: linear-gradient(to bottom, #000 32%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0.16) 80%, rgba(0, 0, 0, 0.6));
-            mask-image: linear-gradient(to bottom, #000 32%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0.16) 80%, rgba(0, 0, 0, 0.6));
+  /* Background film: fills the hero; the poster shows until (or instead of) playback */
+  .hero-video {
+    @apply absolute inset-0 block size-full object-cover pointer-events-none;
+    object-position: var(--video-focus, 50% 40%);
   }
-  .hero-canvas--front { z-index: 2; }
+  /* Scrim keeps the headline and wordmark readable over any frame */
+  .hero-scrim {
+    @apply absolute inset-0 pointer-events-none;
+    background:
+      linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0) 62%),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%),
+      rgba(0, 0, 0, 0.12);
+  }
   @media (width >= 45rem) {
-    .hero-canvas {
-      -webkit-mask-image: linear-gradient(to right, transparent 14%, #000 50%);
-              mask-image: linear-gradient(to right, transparent 14%, #000 50%);
+    .hero-scrim {
+      background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.2) 34%, rgba(0, 0, 0, 0) 55%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 48%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 18%);
     }
   }
+
+  /* Pause / play control for the film (WCAG 2.2.2) */
+  .video-toggle {
+    @apply absolute z-[2] inline-flex min-h-11 items-center gap-2 rounded-full border border-night-ink/40
+           bg-night/35 px-4 text-[0.85rem] text-night-ink backdrop-blur-sm cursor-pointer
+           transition-colors duration-300 hover:border-night-ink hover:bg-night/60;
+    top: 1.25rem;
+    right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (width >= 45rem) {
+    .video-toggle { right: max(32px, env(safe-area-inset-right, 0px)); }
+  }
+  .video-toggle .icon-play { display: none; }
+  .video-toggle[data-state="paused"] .icon-play { display: inline; }
+  .video-toggle[data-state="paused"] .icon-pause { display: none; }
 
   .hero-lede {
     @apply font-serif text-[clamp(2rem,3.7vw,3.1rem)] leading-[1.08] max-w-[15ch] text-balance;
@@ -237,7 +258,7 @@
     padding-bottom: clamp(1rem, 2.5vw, 2rem);
   }
 
-  /* One orchestrated load moment: letters rise, copy follows, hair grows (JS). */
+  /* One orchestrated load moment: letters rise, then the copy follows. */
   @media (prefers-reduced-motion: no-preference) {
     .wordmark > span > span {
       display: inline-block;
@@ -261,45 +282,14 @@
            sm:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] sm:items-baseline;
   }
 
-  /* ---- Colour studio: arched mirror, recoloured by js/strands.js ---- */
-  .glass {
-    @apply relative aspect-[4/5] overflow-hidden rounded-t-full;
-    background: var(--mirror-dark);
-    transition: background-color 0.7s ease;
-    box-shadow: 0 0 0 10px var(--night), 0 0 0 11px var(--champagne);
-  }
-  .glass[data-tone="light"] { background: var(--mirror-light); }
-  .glass::after {
-    content: "";
-    @apply absolute inset-0 pointer-events-none;
-    background: linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, 0.1) 46%, transparent 54%);
-  }
-
-  .readout {
-    @apply mt-9 min-h-[1.3em] text-center font-serif italic text-[clamp(1.5rem,2.6vw,2rem)] leading-tight;
-  }
-
-  /* Level picker: each tress is a real radio input */
-  .level { @apply relative flex min-w-0 flex-col items-center gap-3 cursor-pointer; }
-  .level-input { @apply absolute inset-0 z-[1] m-0 size-full cursor-pointer appearance-none opacity-0; }
+  /* ---- Colour levels: arched tresses, 1 to 10 ---- */
+  .level { @apply flex min-w-0 flex-col items-center gap-3; }
   .tress {
-    @apply block w-full rounded-t-full h-[clamp(84px,11vw,150px)];
+    @apply block w-full rounded-t-full h-[clamp(120px,20vw,240px)];
     background: var(--sw);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .level-num {
-    @apply relative pb-2 text-[0.85rem] leading-none tabular-nums text-night-soft;
-  }
-  .level-num::after {
-    content: "";
-    @apply absolute left-1/2 bottom-0 h-px w-0 -translate-x-1/2 bg-champagne;
-    transition: width 0.35s ease;
-  }
-  .level-input:checked ~ .tress { transform: translateY(-12px); }
-  .level-input:checked ~ .level-num { @apply text-night-ink; }
-  .level-input:checked ~ .level-num::after { width: 1.4em; }
-  .level-input:focus-visible ~ .tress { outline: 2px solid var(--night-ink); outline-offset: 4px; }
+  .level-num { @apply text-[0.85rem] leading-none tabular-nums text-night-soft; }
 
   /* ---- Visit steps ---- */
   .step-num { @apply font-serif italic text-[3.25rem] leading-none; }
@@ -313,6 +303,6 @@
   .control:focus-visible { outline-offset: 6px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .glass, .tress, .level-num::after, .btn { transition: none; }
+    .btn, .video-toggle { transition: none; }
   }
 }
