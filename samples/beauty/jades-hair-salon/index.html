@@ -3,162 +3,209 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jade's Hair Salon</title>
+  <title>Jade's Hair Salon, Cape Town</title>
   <meta name="claude:viewport-fit-sides" content="cover">
   <meta name="description" content="Jade's Hair Salon in Cape Town. Considered cuts, colour, blow-dries and bridal hair, planned around the hair you have and how you want to wear it.">
   <meta name="robots" content="noindex, nofollow"><!-- DEMO: remove at launch -->
+  <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Jade's Hair Salon, Cape Town">
   <meta property="og:description" content="Considered cuts, colour, blow-dries and bridal hair in Cape Town.">
   <meta property="og:type" content="website">
+  <!-- TODO(launch): add og:image (1200x630 campaign photo) and a matching twitter:card summary_large_image -->
   <meta name="twitter:card" content="summary">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"HairSalon","name":"Jade's Hair Salon","address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressRegion":"Western Cape","addressCountry":"ZA"},"areaServed":"Cape Town"}
+  {"@context":"https://schema.org","@type":"HairSalon","name":"Jade's Hair Salon","description":"Cuts, colour, blow-dries, treatments and bridal hair in Cape Town.","address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressRegion":"Western Cape","addressCountry":"ZA"},"areaServed":"Cape Town"}
   </script>
 
-  <script src="js/mirror.js" defer></script>
+  <script src="js/strands.js" defer></script>
   <script src="js/form.js" defer></script>
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
 
-<a class="absolute left-4 -top-[100px] z-20 bg-ink px-4 py-[0.6rem] text-bg underline focus:top-3" href="#main">Skip to content</a>
+<a class="absolute left-4 -top-[100px] z-40 rounded-full bg-paper px-5 py-[0.6rem] text-ink underline focus:top-3" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap flex items-center gap-8 py-5">
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-4">
+    <nav class="max-nav:hidden" aria-label="Main">
+      <ul class="-ml-3 flex">
+        <li><a class="nav-link" href="#services">Services</a></li>
+        <li><a class="nav-link" href="#colour">Colour</a></li>
+        <li><a class="nav-link" href="#visit">Your visit</a></li>
+      </ul>
+    </nav>
+    <button class="nav-link -ml-3 justify-self-start cursor-pointer nav:hidden" type="button" popovertarget="menu">Menu</button>
+
     <a class="brand" href="#top" aria-label="Jade's Hair Salon, back to top">
       <svg class="brand-mark" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
         <path d="M2 29V12a10 10 0 0 1 20 0v17z"/>
         <path d="M8 7c-2.4 8 2.4 12 0 21M12 5c-2.4 9 2.4 14 0 23M16 7c-2.4 8 2.4 12 0 21"/>
       </svg>
-      <span class="brand-text">
-        <span class="brand-name">Jade's</span>
-        <span class="brand-sub">Hair Salon</span>
-      </span>
+      <span class="brand-name max-[380px]:sr-only">Jade’s</span>
     </a>
-    <nav class="ml-auto max-nav:hidden" aria-label="Main">
-      <ul class="flex gap-1">
-        <li><a class="nav-link" href="#services">Services</a></li>
-        <li><a class="nav-link" href="#colour">Colour</a></li>
-        <li><a class="nav-link" href="#visit">Visit</a></li>
-      </ul>
-    </nav>
-    <a class="btn max-nav:ml-auto" href="#visit">Book a visit</a>
+
+    <a class="btn btn-ghost justify-self-end max-nav:px-4" href="#book">Book<span class="max-nav:hidden">&nbsp;an appointment</span></a>
   </div>
 </header>
+
+<!-- Mobile menu (popover: opens and closes without JS; js/menu.js closes it after a link is chosen) -->
+<div id="menu" popover>
+  <div class="wrap flex h-[var(--header-h)] flex-none items-center justify-between">
+    <span class="brand" aria-hidden="true">
+      <svg class="brand-mark" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+        <path d="M2 29V12a10 10 0 0 1 20 0v17z"/>
+        <path d="M8 7c-2.4 8 2.4 12 0 21M12 5c-2.4 9 2.4 14 0 23M16 7c-2.4 8 2.4 12 0 21"/>
+      </svg>
+      <span class="brand-name">Jade’s</span>
+    </span>
+    <button class="nav-link -mr-3 cursor-pointer" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+  </div>
+  <nav class="wrap flex flex-1 flex-col justify-center pb-16" aria-label="Main">
+    <ul>
+      <li><a class="menu-link" href="#services">Services</a></li>
+      <li><a class="menu-link" href="#colour">Colour</a></li>
+      <li><a class="menu-link" href="#visit">Your visit</a></li>
+      <li><a class="menu-link" href="#book">Book an appointment</a></li>
+    </ul>
+    <p class="mt-10 text-night-soft">Hair salon in Cape Town, Western Cape</p>
+  </nav>
+</div>
 
 <main id="main">
 
   <!-- ============ HERO ============ -->
-  <section id="top" aria-labelledby="hero-title">
-    <div class="wrap grid items-center gap-12 pt-[clamp(1.5rem,5vw,4rem)] pb-[clamp(3.5rem,8vw,6.5rem)] split:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] split:gap-16">
-      <div class="grid min-w-0 justify-items-start gap-7">
-        <h1 id="hero-title">Considered cuts and colour in Cape Town.</h1>
-        <p class="max-w-[34rem] text-[1.2rem] leading-[1.6] text-ink-soft">Jade's Hair Salon is a hair salon in Cape Town for cutting, colour, styling and bridal hair. Each appointment begins with a conversation about the hair you have and how you want to wear it.</p>
-        <div class="flex flex-wrap items-center gap-x-7 gap-y-2">
-          <a class="btn" href="#visit">Book a visit</a>
-          <a class="link" href="#services">See the services</a>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" id="hero-back" aria-hidden="true"></canvas>
+
+    <div class="wrap relative z-[1] flex flex-col justify-end gap-[clamp(2.5rem,7vh,5rem)] pt-[clamp(3rem,12vh,7rem)]">
+      <div class="hero-copy grid justify-items-start gap-8">
+        <p class="hero-lede">Considered cuts and colour in Cape Town.</p>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+          <a class="btn btn-light" href="#book">Book an appointment</a>
+          <a class="link" href="#colour">Try a colour on the mirror</a>
         </div>
       </div>
 
-      <div class="grid min-w-0 justify-items-center gap-7">
-        <figure class="m-0 w-[min(100%,420px)] p-3" aria-label="Illustration of long hair flowing down a salon mirror">
-          <div class="glass" id="glass">
-            <canvas class="absolute inset-0 block size-full" id="strands" aria-hidden="true"></canvas>
-          </div>
-          <figcaption class="mt-6 min-h-[1.6em] text-center font-serif text-[1.25rem] text-ink" id="shade-caption" aria-live="polite">Level 7, medium blonde</figcaption>
-        </figure>
+      <h1 class="wordmark" id="hero-title">
+        <span class="contents" aria-hidden="true"><span style="--i:0">J</span><span style="--i:1">A</span><span style="--i:2">D</span><span style="--i:3">E</span><span style="--i:4">’S</span></span>
+        <span class="sr-only">Jade's Hair Salon</span>
+      </h1>
+    </div>
 
-        <fieldset class="grid min-w-0 justify-items-center gap-[0.9rem]">
-          <legend class="mx-auto mb-[0.9rem] text-center text-[0.95rem] text-ink-soft">Try a shade on the mirror</legend>
-          <div class="grid grid-cols-[repeat(5,44px)] justify-center gap-[10px]">
-            <label class="swatch" style="--sw:#1B1416;--sw-fg:#FFFFFF"><input class="swatch-input" type="radio" name="shade" value="1" data-hex="#1B1416" data-name="black"><span class="swatch-dot" aria-hidden="true">1</span><span class="sr-only">Level 1, black</span></label>
-            <label class="swatch" style="--sw:#2C1D1A;--sw-fg:#FFFFFF"><input class="swatch-input" type="radio" name="shade" value="2" data-hex="#2C1D1A" data-name="darkest brown"><span class="swatch-dot" aria-hidden="true">2</span><span class="sr-only">Level 2, darkest brown</span></label>
-            <label class="swatch" style="--sw:#422A20;--sw-fg:#FFFFFF"><input class="swatch-input" type="radio" name="shade" value="3" data-hex="#422A20" data-name="dark brown"><span class="swatch-dot" aria-hidden="true">3</span><span class="sr-only">Level 3, dark brown</span></label>
-            <label class="swatch" style="--sw:#5E3C2A;--sw-fg:#FFFFFF"><input class="swatch-input" type="radio" name="shade" value="4" data-hex="#5E3C2A" data-name="medium brown"><span class="swatch-dot" aria-hidden="true">4</span><span class="sr-only">Level 4, medium brown</span></label>
-            <label class="swatch" style="--sw:#7C5638;--sw-fg:#FFFFFF"><input class="swatch-input" type="radio" name="shade" value="5" data-hex="#7C5638" data-name="light brown"><span class="swatch-dot" aria-hidden="true">5</span><span class="sr-only">Level 5, light brown</span></label>
-            <label class="swatch" style="--sw:#8F6A41;--sw-fg:#FFFFFF"><input class="swatch-input" type="radio" name="shade" value="6" data-hex="#8F6A41" data-name="dark blonde"><span class="swatch-dot" aria-hidden="true">6</span><span class="sr-only">Level 6, dark blonde</span></label>
-            <label class="swatch" style="--sw:#B8915A;--sw-fg:#1A0F1A"><input class="swatch-input" type="radio" name="shade" value="7" data-hex="#B8915A" data-name="medium blonde" checked><span class="swatch-dot" aria-hidden="true">7</span><span class="sr-only">Level 7, medium blonde</span></label>
-            <label class="swatch" style="--sw:#D2B27A;--sw-fg:#1A0F1A"><input class="swatch-input" type="radio" name="shade" value="8" data-hex="#D2B27A" data-name="light blonde"><span class="swatch-dot" aria-hidden="true">8</span><span class="sr-only">Level 8, light blonde</span></label>
-            <label class="swatch" style="--sw:#E4CC9A;--sw-fg:#1A0F1A"><input class="swatch-input" type="radio" name="shade" value="9" data-hex="#E4CC9A" data-name="very light blonde"><span class="swatch-dot" aria-hidden="true">9</span><span class="sr-only">Level 9, very light blonde</span></label>
-            <label class="swatch" style="--sw:#F0E2BC;--sw-fg:#1A0F1A"><input class="swatch-input" type="radio" name="shade" value="10" data-hex="#F0E2BC" data-name="lightest blonde"><span class="swatch-dot" aria-hidden="true">10</span><span class="sr-only">Level 10, lightest blonde</span></label>
+    <!-- A few strands are drawn on this front layer so they fall across the wordmark -->
+    <canvas class="hero-canvas hero-canvas--front" id="hero-front" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="statement">Every appointment begins with a conversation about the hair you have and how you want to wear it.</p>
+
+      <div class="mt-[clamp(4rem,9vw,7.5rem)] grid gap-10 split:grid-cols-[minmax(0,0.7fr)_minmax(0,1.5fr)] split:items-start split:gap-20">
+        <div class="grid min-w-0 justify-items-start gap-5 split:sticky split:top-[calc(var(--header-h)+2rem)]">
+          <h2 id="services-title">Services</h2>
+          <p class="max-w-[24rem] text-ink-soft">Book one service or combine them into a single visit. Every plan is built around your hair, not a fixed menu.</p>
+          <a class="link" href="#book">Book a consultation</a>
+        </div>
+
+        <ul class="border-b border-line">
+          <li class="service">
+            <h3>Cut and finish</h3>
+            <p class="text-ink-soft">A cut shaped around how your hair grows and how you wear it, finished with a blow-dry so you see the result before you leave.</p>
+          </li>
+          <li class="service">
+            <h3>Colour</h3>
+            <p class="text-ink-soft">Root touch-ups, all-over colour, highlights and balayage. Every plan starts from the level your hair is now and the level you want.</p>
+          </li>
+          <li class="service">
+            <h3>Blow-dry and styling</h3>
+            <p class="text-ink-soft">Smooth, bouncy or sleek, for an ordinary week or a particular evening.</p>
+          </li>
+          <li class="service">
+            <h3>Treatments</h3>
+            <p class="text-ink-soft">Conditioning and repair treatments matched to what your hair needs after sun, salt, chlorine, heat or colour.</p>
+          </li>
+          <li class="service">
+            <h3>Bridal and occasion hair</h3>
+            <p class="text-ink-soft">A trial first, then the day itself. Styles planned around the dress, the veil and the Cape wind.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLOUR STUDIO ============ -->
+  <section class="section bg-night text-night-ink" id="colour" aria-labelledby="colour-title">
+    <div class="wrap grid items-center gap-16 split:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] split:gap-24">
+      <figure class="m-0 w-[min(100%,440px)] justify-self-center p-3" aria-label="Illustration of hair in a salon mirror, in the level you choose">
+        <div class="glass" id="glass">
+          <canvas class="absolute inset-0 block size-full" id="strands" aria-hidden="true"></canvas>
+        </div>
+        <figcaption class="readout" id="shade-caption" aria-live="polite">Level 8, light blonde</figcaption>
+      </figure>
+
+      <div class="grid min-w-0 gap-6">
+        <h2 id="colour-title">Colour is measured in levels.</h2>
+        <p class="max-w-[34rem] text-night-soft">Hair colour sits on a scale from 1, the darkest black, to 10, the lightest blonde. A colourist starts at the level your hair is now, agrees the level you want, and plans the steps between.</p>
+        <p class="max-w-[34rem] text-night-soft">A move of more than a few levels is often spread over several visits, which keeps your hair in good condition along the way.</p>
+
+        <fieldset class="mt-6 min-w-0">
+          <legend class="mb-6 text-[0.95rem] text-night-soft">Choose a level to see it on the mirror</legend>
+          <div class="grid grid-cols-10 gap-[clamp(4px,0.8vw,10px)] pt-3">
+            <label class="level" style="--sw:#1B1416"><input class="level-input" type="radio" name="shade" value="1" data-hex="#1B1416" data-name="black"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">1</span><span class="sr-only">Level 1, black</span></label>
+            <label class="level" style="--sw:#2C1D1A"><input class="level-input" type="radio" name="shade" value="2" data-hex="#2C1D1A" data-name="darkest brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">2</span><span class="sr-only">Level 2, darkest brown</span></label>
+            <label class="level" style="--sw:#422A20"><input class="level-input" type="radio" name="shade" value="3" data-hex="#422A20" data-name="dark brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">3</span><span class="sr-only">Level 3, dark brown</span></label>
+            <label class="level" style="--sw:#5E3C2A"><input class="level-input" type="radio" name="shade" value="4" data-hex="#5E3C2A" data-name="medium brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">4</span><span class="sr-only">Level 4, medium brown</span></label>
+            <label class="level" style="--sw:#7C5638"><input class="level-input" type="radio" name="shade" value="5" data-hex="#7C5638" data-name="light brown"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">5</span><span class="sr-only">Level 5, light brown</span></label>
+            <label class="level" style="--sw:#8F6A41"><input class="level-input" type="radio" name="shade" value="6" data-hex="#8F6A41" data-name="dark blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">6</span><span class="sr-only">Level 6, dark blonde</span></label>
+            <label class="level" style="--sw:#B8915A"><input class="level-input" type="radio" name="shade" value="7" data-hex="#B8915A" data-name="medium blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">7</span><span class="sr-only">Level 7, medium blonde</span></label>
+            <label class="level" style="--sw:#D2B27A"><input class="level-input" type="radio" name="shade" value="8" data-hex="#D2B27A" data-name="light blonde" checked><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">8</span><span class="sr-only">Level 8, light blonde</span></label>
+            <label class="level" style="--sw:#E4CC9A"><input class="level-input" type="radio" name="shade" value="9" data-hex="#E4CC9A" data-name="very light blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">9</span><span class="sr-only">Level 9, very light blonde</span></label>
+            <label class="level" style="--sw:#F0E2BC"><input class="level-input" type="radio" name="shade" value="10" data-hex="#F0E2BC" data-name="lightest blonde"><span class="tress" aria-hidden="true"></span><span class="level-num" aria-hidden="true">10</span><span class="sr-only">Level 10, lightest blonde</span></label>
           </div>
         </fieldset>
       </div>
     </div>
   </section>
 
-  <!-- ============ SERVICES ============ -->
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap grid gap-10 split:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] split:items-start split:gap-20">
-      <div class="grid min-w-0 justify-items-start gap-5 split:sticky split:top-8">
-        <h2 id="services-title">Hair services in Cape Town</h2>
-        <p class="max-w-[26rem] text-ink-soft">Book one service or combine them into a single visit. Every plan is built around your hair, not a fixed menu.</p>
-        <a class="link" href="#visit">Book a consultation</a>
-      </div>
-      <ul class="border-b border-line">
-        <li class="service">
-          <h3>Cut and finish</h3>
-          <p class="text-ink-soft">A cut shaped around how your hair grows and how you wear it, finished with a blow-dry so you see the result before you leave.</p>
+  <!-- ============ YOUR VISIT ============ -->
+  <section class="section pb-0" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 class="max-w-[14ch]" id="visit-title">How a visit works</h2>
+      <ol class="mt-14 grid gap-12 nav:grid-cols-3 nav:gap-10">
+        <li class="grid content-start gap-4 border-t border-line pt-8">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Talk it through</h3>
+          <p class="max-w-[24rem] text-ink-soft">We start with the hair you have now, how you wear it day to day, and what you would like to change.</p>
         </li>
-        <li class="service">
-          <h3>Colour</h3>
-          <p class="text-ink-soft">Root touch-ups, all-over colour, highlights and balayage. Every plan starts from the level your hair is now and the level you want.</p>
+        <li class="grid content-start gap-4 border-t border-line pt-8">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Agree the plan</h3>
+          <p class="max-w-[24rem] text-ink-soft">For colour, that means the level you are at, the level you want, and how many visits it takes to get there with your hair in good condition.</p>
         </li>
-        <li class="service">
-          <h3>Blow-dry and styling</h3>
-          <p class="text-ink-soft">Smooth, bouncy or sleek, for an ordinary week or a particular evening.</p>
+        <li class="grid content-start gap-4 border-t border-line pt-8">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>See the finish</h3>
+          <p class="max-w-[24rem] text-ink-soft">Every appointment ends with a blow-dry or style, so you see the result before you leave.</p>
         </li>
-        <li class="service">
-          <h3>Treatments</h3>
-          <p class="text-ink-soft">Conditioning and repair treatments matched to what your hair needs after sun, salt, chlorine, heat or colour.</p>
-        </li>
-        <li class="service">
-          <h3>Bridal and occasion hair</h3>
-          <p class="text-ink-soft">A trial first, then the day itself. Styles planned around the dress, the veil and the Cape wind.</p>
-        </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ COLOUR BAND ============ -->
-  <section class="section bg-band text-band-ink **:focus-visible:outline-champagne" id="colour" aria-labelledby="colour-title">
-    <div class="wrap grid items-center gap-14 split:grid-cols-2 split:gap-20">
-      <div class="grid min-w-0 justify-items-start gap-5">
-        <h2 id="colour-title">Colour is measured in levels.</h2>
-        <p class="max-w-[32rem] text-band-soft">Hair colour sits on a scale from 1, the darkest black, to 10, the lightest blonde. A colourist starts at the level your hair is now, agrees the level you want, and plans the steps between.</p>
-        <p class="max-w-[32rem] text-band-soft">A move of more than a few levels is often spread over several visits, which keeps your hair in good condition along the way.</p>
-        <a class="link text-champagne" href="#top">Try the shades on the mirror</a>
-      </div>
-      <figure class="m-0 min-w-0">
-        <ol class="grid grid-cols-10 gap-[6px]">
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#1B1416" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">1</span><span class="sr-only">Level 1, black</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#2C1D1A" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">2</span><span class="sr-only">Level 2, darkest brown</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#422A20" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">3</span><span class="sr-only">Level 3, dark brown</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#5E3C2A" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">4</span><span class="sr-only">Level 4, medium brown</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#7C5638" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">5</span><span class="sr-only">Level 5, light brown</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#8F6A41" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">6</span><span class="sr-only">Level 6, dark blonde</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#B8915A" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">7</span><span class="sr-only">Level 7, medium blonde</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#D2B27A" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">8</span><span class="sr-only">Level 8, light blonde</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#E4CC9A" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">9</span><span class="sr-only">Level 9, very light blonde</span></li>
-          <li class="flex flex-col items-center gap-[0.7rem]"><span class="tress" style="--sw:#F0E2BC" aria-hidden="true"></span><span class="text-[0.85rem] tabular-nums text-band-soft" aria-hidden="true">10</span><span class="sr-only">Level 10, lightest blonde</span></li>
-        </ol>
-        <figcaption class="mt-5 text-[0.95rem] text-band-soft">Natural levels, from 1 (black) to 10 (lightest blonde).</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ VISIT ============ -->
-  <section class="section" id="visit" aria-labelledby="visit-title">
-    <div class="wrap grid items-start gap-12 split:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] split:gap-20">
+  <!-- ============ BOOK ============ -->
+  <section class="section" id="book" aria-labelledby="book-title">
+    <div class="wrap grid items-start gap-12 split:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] split:gap-24">
       <div class="grid min-w-0 gap-6">
-        <h2 id="visit-title">Book a visit</h2>
+        <h2 id="book-title">Book an appointment</h2>
         <p class="max-w-[28rem] text-ink-soft">Tell us what you have in mind and when suits you, and the salon will get back to you to confirm a time.</p>
-        <dl class="mt-2 grid max-w-[28rem] gap-0 border-t border-line *:grid *:grid-cols-[6rem_minmax(0,1fr)] *:gap-4 *:border-b *:border-line *:py-[0.9rem]">
+        <dl class="mt-2 grid max-w-[28rem] border-t border-line *:grid *:grid-cols-[6rem_minmax(0,1fr)] *:gap-4 *:border-b *:border-line *:py-[0.9rem]">
           <div><dt class="text-ink-soft">Salon</dt><dd><address class="not-italic">Cape Town, Western Cape</address></dd></div>
           <!-- TODO(launch): confirm phone number and opening hours -->
           <div><dt class="text-ink-soft">Phone</dt><dd class="text-ink-soft">To be confirmed</dd></div>
@@ -166,17 +213,19 @@
         </dl>
       </div>
 
-      <div class="min-w-0 border border-line bg-surface p-[clamp(1.5rem,4vw,2.75rem)]">
-        <form class="grid gap-6" id="enquiry" novalidate aria-label="Appointment request">
-          <div class="grid min-w-0 gap-1">
-            <label class="text-[0.95rem] text-ink-soft" for="f-name">Your name</label>
-            <input class="control" id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name">
-            <p class="text-[0.92rem] text-rose" id="e-name" hidden></p>
-          </div>
-          <div class="grid min-w-0 gap-1">
-            <label class="text-[0.95rem] text-ink-soft" for="f-phone">Mobile number</label>
-            <input class="control" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
-            <p class="text-[0.92rem] text-rose" id="e-phone" hidden></p>
+      <div class="min-w-0">
+        <form class="grid gap-7" id="enquiry" novalidate aria-label="Appointment request">
+          <div class="grid gap-7 sm:grid-cols-2 sm:gap-x-8">
+            <div class="grid min-w-0 gap-1">
+              <label class="text-[0.95rem] text-ink-soft" for="f-name">Your name</label>
+              <input class="control" id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name">
+              <p class="text-[0.92rem] text-error" id="e-name" hidden></p>
+            </div>
+            <div class="grid min-w-0 gap-1">
+              <label class="text-[0.95rem] text-ink-soft" for="f-phone">Mobile number</label>
+              <input class="control" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
+              <p class="text-[0.92rem] text-error" id="e-phone" hidden></p>
+            </div>
           </div>
           <div class="grid min-w-0 gap-1">
             <label class="text-[0.95rem] text-ink-soft" for="f-service">Service</label>
@@ -189,7 +238,7 @@
               <option>Bridal or occasion hair</option>
               <option>Not sure yet</option>
             </select>
-            <p class="text-[0.92rem] text-rose" id="e-service" hidden></p>
+            <p class="text-[0.92rem] text-error" id="e-service" hidden></p>
           </div>
           <div class="grid min-w-0 gap-1">
             <label class="text-[0.95rem] text-ink-soft" for="f-when">Preferred day and time (optional)</label>
@@ -199,8 +248,8 @@
             <label class="text-[0.95rem] text-ink-soft" for="f-notes">Anything we should know (optional)</label>
             <textarea class="control min-h-22 resize-y" id="f-notes" name="notes" rows="3"></textarea>
           </div>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <button class="btn" type="submit">Request an appointment</button>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+            <button class="btn btn-ink" type="submit">Request an appointment</button>
             <small class="text-[0.88rem] text-ink-soft">Demo form. Nothing is sent.</small>
           </div>
         </form>
@@ -208,7 +257,7 @@
         <div class="grid justify-items-start gap-4 focus:outline-none" id="enquiry-done" tabindex="-1" hidden>
           <h3>Demo only, nothing was sent</h3>
           <p class="max-w-[26rem] text-ink-soft">This is a design concept, so your request has not gone anywhere. On the live site it would reach the salon.</p>
-          <button class="btn" type="button" id="again">Start again</button>
+          <button class="btn btn-ink" type="button" id="again">Start again</button>
         </div>
       </div>
     </div>
@@ -216,28 +265,36 @@
 
 </main>
 
-<footer class="border-t border-line pt-12 pb-10">
+<!-- ============ FOOTER ============ -->
+<footer class="bg-night pt-[clamp(4rem,8vw,6rem)] pb-10 text-night-ink">
   <div class="wrap">
-    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
-      <a class="brand" href="#top" aria-label="Jade's Hair Salon, back to top">
-        <svg class="brand-mark" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
-          <path d="M2 29V12a10 10 0 0 1 20 0v17z"/>
-          <path d="M8 7c-2.4 8 2.4 12 0 21M12 5c-2.4 9 2.4 14 0 23M16 7c-2.4 8 2.4 12 0 21"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">Jade's</span>
-          <span class="brand-sub">Hair Salon</span>
-        </span>
-      </a>
+    <div class="grid gap-12 nav:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div class="grid content-start justify-items-start gap-5">
+        <a class="brand" href="#top" aria-label="Jade's Hair Salon, back to top">
+          <svg class="brand-mark" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 29V12a10 10 0 0 1 20 0v17z"/>
+            <path d="M8 7c-2.4 8 2.4 12 0 21M12 5c-2.4 9 2.4 14 0 23M16 7c-2.4 8 2.4 12 0 21"/>
+          </svg>
+          <span class="brand-name">Jade’s</span>
+        </a>
+        <p class="max-w-[22rem] text-night-soft">Cuts, colour, blow-dries, treatments and bridal hair in Cape Town.</p>
+      </div>
       <nav aria-label="Footer">
-        <ul class="flex gap-1">
+        <p class="mb-3 text-[0.9rem] text-night-soft">Explore</p>
+        <ul class="-ml-3 grid">
           <li><a class="nav-link" href="#services">Services</a></li>
           <li><a class="nav-link" href="#colour">Colour</a></li>
-          <li><a class="nav-link" href="#visit">Visit</a></li>
+          <li><a class="nav-link" href="#visit">Your visit</a></li>
+          <li><a class="nav-link" href="#book">Book an appointment</a></li>
         </ul>
       </nav>
+      <div>
+        <p class="mb-3 text-[0.9rem] text-night-soft">Visit</p>
+        <address class="not-italic">Cape Town, Western Cape</address>
+        <p class="mt-1 text-night-soft">Phone and hours to be confirmed</p>
+      </div>
     </div>
-    <p class="mt-8 text-[0.88rem] text-ink-soft">Design concept prepared for Jade's Hair Salon by Website by Design. Sample content.</p>
+    <p class="mt-16 border-t border-night-line pt-6 text-[0.88rem] text-night-soft">Design concept prepared for Jade's Hair Salon by Website by Design. Sample content.</p>
   </div>
 </footer>
 
