@@ -127,7 +127,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var annotation = document.querySelector(".hero__annotation");
   if (annotation) {
     var readouts = [
-      ["33.9249\u00B0S&nbsp; 18.4241\u00B0E", "CAPE TOWN, ZA"],
+      ["33.9249\u00B0S&nbsp; 18.4241\u00B0E", "KAAPSTAD, ZA"],
+      ["MOLO \u00B7 HALLO", "HELLO"],
       ["AVG. BUILD TIME", "2\u20134 WEEKS"],
       ["CURRENTLY ACCEPTING", "NEW PROJECTS"],
       ["ONE DEVELOPER", "ONE POINT OF CONTACT"],
