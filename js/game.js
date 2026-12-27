@@ -28,13 +28,13 @@
   ctx.scale(dpr, dpr);
 
   var COLORS = {
-    bg: "#12151A",
-    grid: "rgba(140, 160, 255, 0.12)",
-    ground: "rgba(245, 244, 240, 0.25)",
-    player: "#8CA0FF",
-    playerGlow: "rgba(140, 160, 255, 0.35)",
-    bugs: ["#F0A202", "#FF5D73", "#16C79A"],
-    text: "#F5F4F0",
+    bg: "#001030",
+    grid: "rgba(0, 208, 248, 0.10)",
+    ground: "rgba(255, 248, 236, 0.3)",
+    player: "#00D0F8",
+    playerGlow: "rgba(0, 208, 248, 0.35)",
+    bugs: ["#FFB000", "#FF4F7B", "#00B8A0"],
+    text: "#FFF8EC",
   };
 
   var BEST_KEY = "deployDashBest";
@@ -90,14 +90,14 @@
     if (bestEl) bestEl.textContent = best;
 
     if (isNewBest && score > 0) {
-      overlayTitle.textContent = "New best! " + score + " \uD83C\uDF89";
+      overlayTitle.textContent = "Lekker! New best: " + score + " \uD83C\uDF89";
       var panel = canvas.closest(".game-panel");
       if (panel) {
         panel.classList.add("game-panel--celebrate");
         setTimeout(function () { panel.classList.remove("game-panel--celebrate"); }, 900);
       }
     } else {
-      overlayTitle.textContent = "Bug caught you. Score: " + score;
+      overlayTitle.textContent = "Eish, a bug got you. Score: " + score;
     }
     overlayHint.textContent = "Tap, click, or press Space to redeploy.";
     overlay.classList.remove("u-hidden");
@@ -168,6 +168,13 @@
       ctx.lineTo(gx, HEIGHT);
       ctx.stroke();
     }
+
+    // Table Mountain on the horizon
+    ctx.fillStyle = "#0E2A66";
+    ctx.beginPath();
+    [[90, 0], [135, 26], [165, 84], [172, 88], [184, 68], [200, 62], [214, 86], [222, 94], [262, 95], [268, 90], [274, 95], [350, 94], [358, 86], [362, 70], [395, 32], [410, 28], [430, 44], [434, 58], [446, 60], [452, 46], [472, 32], [498, 36], [560, 0]]
+      .forEach(function (p) { ctx.lineTo(p[0], GROUND_Y - p[1]); });
+    ctx.fill();
 
     // ground line
     ctx.strokeStyle = COLORS.ground;

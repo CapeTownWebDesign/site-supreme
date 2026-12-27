@@ -101,4 +101,4 @@ This is a design concept, so your request has not gone anywhere. On the live sit
 - [Colour](#colour)
 - [Visit](#visit)
 
-Design concept prepared for Jade’s Hair Salon by Website by Design. Sample content.
+Design concept prepared for Jade’s Hair Salon by Lelik. Sample content.

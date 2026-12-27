@@ -2,7 +2,7 @@
   "name": "supreme-site-samples",
   "version": "1.0.0",
   "private": true,
-  "description": "Concept pages prepared by Website by Design. Tailwind source in src/, compiled stylesheet in css/.",
+  "description": "Concept pages prepared by Lelik. Tailwind source in src/, compiled stylesheet in css/.",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
     "dev": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch"
