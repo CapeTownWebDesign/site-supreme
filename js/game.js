@@ -47,6 +47,9 @@
   if (bestEl) bestEl.textContent = best;
 
   var state = "idle"; // idle | running | over
+  // Physics runs at a fixed 60 steps a second, whatever the screen refresh rate.
+  var STEP_MS = 1000 / 60;
+  var lastTime = null, lag = 0, endedAt = 0;
   var player, obstacles, speed, score, frame, spawnTimer;
 
   function resetState() {
@@ -64,7 +67,8 @@
       return;
     }
     if (state === "over") {
-      startGame();
+      // Ignore the tap or key that was meant as a last-moment jump.
+      if (performance.now() - endedAt > 400) startGame();
       return;
     }
     if (player.grounded) {
@@ -75,6 +79,8 @@
 
   function startGame() {
     resetState();
+    lastTime = null;
+    lag = 0;
     state = "running";
     overlay.classList.add("u-hidden");
     requestAnimationFrame(loop);
@@ -82,6 +88,7 @@
 
   function endGame() {
     state = "over";
+    endedAt = performance.now();
     var isNewBest = score > best;
     if (isNewBest) {
       best = score;
@@ -101,6 +108,8 @@
     }
     overlayHint.textContent = "Tap, click, or press Space to redeploy.";
     overlay.classList.remove("u-hidden");
+    // Focus the button so Space or Enter restarts, as the hint says.
+    overlay.focus({ preventScroll: true });
   }
 
   function spawnObstacle() {
@@ -215,9 +224,14 @@
     ctx.closePath();
   }
 
-  function loop() {
+  function loop(now) {
     if (state !== "running") return;
-    update();
+    if (lastTime !== null) lag += Math.min(now - lastTime, 100);
+    lastTime = now;
+    while (lag >= STEP_MS && state === "running") {
+      update();
+      lag -= STEP_MS;
+    }
     draw();
     if (state === "running") requestAnimationFrame(loop);
   }
@@ -230,25 +244,13 @@
   canvas.addEventListener("click", jump);
   overlay.addEventListener("click", jump);
 
+  // The overlay is a real <button>, so the browser handles Space and Enter
+  // on it. Mid-run, Space jumps only while the canvas is on screen, so normal
+  // page scrolling is never hijacked.
   document.addEventListener("keydown", function (e) {
-    var isSpace = e.code === "Space";
-    var isEnter = e.code === "Enter";
-    if (!isSpace && !isEnter) return;
-
-    // Keyboard start / restart: the overlay is a focusable button.
-    if (document.activeElement === overlay) {
-      e.preventDefault();
-      jump();
-      return;
-    }
-
-    // Mid-run, Space jumps — but only while the canvas is on screen and
-    // a run is actually in progress, so normal page scrolling is never
-    // hijacked just because the game happens to be visible.
-    if (!isSpace || state !== "running") return;
+    if (e.code !== "Space" || state !== "running") return;
     var rect = canvas.getBoundingClientRect();
-    var inView = rect.top < window.innerHeight && rect.bottom > 0;
-    if (!inView) return;
+    if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
     e.preventDefault();
     jump();
   });

@@ -38,9 +38,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Scroll reveal ----
-  // Fades and lifts elements in as they enter the viewport. Skipped
-  // entirely (elements just render visible) if the browser doesn't
-  // support IntersectionObserver, or the visitor prefers less motion.
+  // Items below the fold fade in as they arrive. Everything is visible by
+  // default, so nothing is lost if this script or the browser feature fails.
   var revealEls = document.querySelectorAll(".reveal");
 
   if (revealEls.length && "IntersectionObserver" in window && !prefersReducedMotion) {
@@ -48,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.classList.remove("is-pending");
             observer.unobserve(entry.target);
           }
         });
@@ -56,9 +55,11 @@ document.addEventListener("DOMContentLoaded", function () {
       { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
     );
 
-    revealEls.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    revealEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("is-pending");
+      observer.observe(el);
+    });
   }
 
   // ---- Hero parallax ----
