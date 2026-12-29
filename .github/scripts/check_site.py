@@ -98,6 +98,12 @@ for name in ("404.html", "_headers"):
 
 ET.parse(ROOT / "sitemap.xml")
 
+# Visitors only ever see a domain address, never somebody's personal mailbox.
+FREE_MAIL = re.compile(r"[\w.+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud)\.[a-z.]+", re.I)
+for path in [ROOT / n for n in PAGES] + sorted((ROOT / "js").glob("*.js")):
+    if FREE_MAIL.search(path.read_text(encoding="utf-8")):
+        errors.append(f"{path.name}: personal email address in a published file")
+
 for error in errors:
     print("ERROR", error)
 print(f"{len(errors)} problem(s) found")

@@ -11,7 +11,7 @@
 
 (function () {
   var GA_MEASUREMENT_ID = "G-FDRKDMXT3K";
-  var CF_BEACON_TOKEN = "56e27ca935cc48388c661148da7f215c"; // public site token
+  var CF_BEACON_TOKEN = "af164e347a6e496fafa0069470252ff5"; // public token, lelik.co.za
   var STORAGE_KEY = "wbdConsent";
   var loaded = false;
 
@@ -51,8 +51,7 @@
 
     var beacon = document.createElement("script");
     beacon.type = "module";
-    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_BEACON_TOKEN }));
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js?token=" + CF_BEACON_TOKEN;
     document.head.appendChild(beacon);
 
     var gaScript = document.createElement("script");
