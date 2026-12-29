@@ -2,51 +2,56 @@
 <html lang="en-ZA">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#001030">
 <title>Privacy Policy | Lelik</title>
 <meta name="description" content="How Lelik handles personal information and analytics, in line with POPIA." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://capetownwebdesign.github.io/site-supreme/privacy.html" />
+<link rel="canonical" href="https://lelik.co.za/privacy" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Lelik" />
 <meta property="og:locale" content="en_ZA" />
 <meta property="og:title" content="Privacy Policy | Lelik" />
-<meta property="og:url" content="https://capetownwebdesign.github.io/site-supreme/privacy.html" />
+<meta property="og:url" content="https://lelik.co.za/privacy" />
+<meta property="og:description" content="How Lelik handles personal information and analytics, in line with POPIA." />
+<meta property="og:image" content="https://lelik.co.za/assets/images/og-image.jpg" />
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <script src="js/analytics.js" defer></script>
 </head>
 <body id="top">
-  <main class="container section" style="max-width: 44rem;">
+  <main class="container section legal">
     <p class="eyebrow">Privacy</p>
     <h1 class="section-heading__title">How we handle your information</h1>
 
     <!-- DRAFT: review with a qualified person (POPIA) before relying on this text. -->
-    <p>Last updated: 24 December 2026.</p>
+    <p>Last updated: 29 December 2026.</p>
 
-    <h2 style="margin-top: var(--space-8);">Who we are</h2>
-    <p>Lelik (formerly Website by Design), part of the D10 Solutions Group, Cape Town, South Africa. Contact: <a href="mailto:kyle.n.wessels@gmail.com" style="text-decoration: underline;">kyle.n.wessels@gmail.com</a>.</p>
+    <h2>Who we are</h2>
+    <p>Lelik (formerly Website by Design), part of the D10 Solutions Group, Cape Town, South Africa. Contact: <a href="mailto:hello@lelik.co.za">hello@lelik.co.za</a>.</p>
 
-    <h2 style="margin-top: var(--space-8);">What we collect</h2>
-    <p>If you email us, we receive your email address and whatever you choose to tell us, and we use it only to reply and to discuss your project. We do not sell or share it for marketing.</p>
-    <p>If you accept analytics on this site, Google Analytics collects anonymous usage information such as pages viewed, approximate location, device and browser type. Analytics does not run unless you accept.</p>
+    <h2>What we collect</h2>
+    <p>If you email us, we receive your email address and whatever you choose to tell us, and we use it only to reply and to discuss your project. We do not sell or share it for marketing. Cloudflare forwards mail sent to our address to a mailbox provided by Google, so it may be processed outside South Africa.</p>
+    <p>If you accept analytics, we load Google Analytics and Cloudflare Web Analytics. They collect usage information such as pages viewed, approximate location, device, browser type and page speed. Google Analytics sets cookies to do this. Neither service loads unless you accept, and both may process information outside South Africa.</p>
+    <p>The companies that host this site may keep standard server logs, such as your IP address, to run and protect the service.</p>
 
-    <h2 style="margin-top: var(--space-8);">Stored on your device</h2>
+    <h2>Stored on your device</h2>
     <p>We remember your analytics choice and your best score in the Deploy Dash game in your browser's local storage. Neither is sent to us.</p>
 
-    <h2 style="margin-top: var(--space-8);">Your choices and rights</h2>
+    <h2>Your choices and rights</h2>
     <p>You can change your analytics choice at any time:</p>
-    <p style="margin-top: var(--space-3);"><button type="button" class="btn btn--dark" data-consent-reset>Change my analytics choice</button></p>
-    <p style="margin-top: var(--space-4);">Under POPIA you may ask us what personal information we hold about you, and to correct or delete it. Email the address above. You may also contact the Information Regulator of South Africa.</p>
+    <p><button type="button" class="btn btn--dark" data-consent-reset>Change my analytics choice</button></p>
+    <p>Under POPIA you may ask us what personal information we hold about you, and to correct or delete it. Email the address above. You may also contact the Information Regulator of South Africa.</p>
 
-    <p style="margin-top: var(--space-8);"><a href="./" style="text-decoration: underline;">&larr; Back to the site</a></p>
+    <p class="legal__back"><a href="./">&larr; Back to the site</a></p>
   </main>
 </body>
 </html>

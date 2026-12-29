@@ -2,6 +2,8 @@
 <html lang="en-ZA">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#001030">
 
@@ -10,9 +12,9 @@
 <meta name="description"
       content="Lelik means ugly. Our websites aren’t. Cape Town web design, booking systems and client portals for South African small businesses." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="https://capetownwebdesign.github.io/site-supreme/" />
-<link rel="alternate" hreflang="en-za" href="https://capetownwebdesign.github.io/site-supreme/" />
-<link rel="alternate" hreflang="x-default" href="https://capetownwebdesign.github.io/site-supreme/" />
+<link rel="canonical" href="https://lelik.co.za/" />
+<link rel="alternate" hreflang="en-za" href="https://lelik.co.za/" />
+<link rel="alternate" hreflang="x-default" href="https://lelik.co.za/" />
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
@@ -26,9 +28,9 @@
 <meta property="og:title" content="Lelik by name. Beautiful websites from Cape Town." />
 <meta property="og:description"
       content="Websites, booking systems and client portals for South African small businesses. One point of contact." />
-<meta property="og:url" content="https://capetownwebdesign.github.io/site-supreme/" />
+<meta property="og:url" content="https://lelik.co.za/" />
 <!-- TODO: swap URLs to the custom domain when it goes live. -->
-<meta property="og:image" content="https://capetownwebdesign.github.io/site-supreme/assets/images/og-image.jpg" />
+<meta property="og:image" content="https://lelik.co.za/assets/images/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Lelik: web design in Cape Town. Table Mountain above colourful houses." />
@@ -38,33 +40,33 @@
 <meta name="twitter:title" content="Lelik by name. Beautiful websites from Cape Town." />
 <meta name="twitter:description"
       content="Websites, booking systems and client portals for growing South African businesses." />
-<meta name="twitter:image" content="https://capetownwebdesign.github.io/site-supreme/assets/images/og-image.jpg" />
+<meta name="twitter:image" content="https://lelik.co.za/assets/images/og-image.jpg" />
 <meta name="twitter:image:alt" content="Lelik: web design in Cape Town" />
 
-<!-- Structured data: business + FAQ (FAQ text must match the visible answers below) -->
+<!-- Structured data: only what visitors can see on this page -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://capetownwebdesign.github.io/site-supreme/#website",
-      "url": "https://capetownwebdesign.github.io/site-supreme/",
+      "@id": "https://lelik.co.za/#website",
+      "url": "https://lelik.co.za/",
       "name": "Lelik",
       "alternateName": "Website by Design",
       "inLanguage": "en-ZA",
-      "publisher": { "@id": "https://capetownwebdesign.github.io/site-supreme/#business" }
+      "publisher": { "@id": "https://lelik.co.za/#business" }
     },
     {
-      "@type": "ProfessionalService",
-      "@id": "https://capetownwebdesign.github.io/site-supreme/#business",
+      "@type": "LocalBusiness",
+      "@id": "https://lelik.co.za/#business",
       "name": "Lelik",
       "alternateName": "Website by Design",
-      "slogan": "Lelik by name. Beautiful by design.",
+      "slogan": "Beautiful. Functional. Built for business.",
       "description": "Web design and development studio in Cape Town building websites, online stores, booking systems and client portals for small and growing South African businesses.",
-      "url": "https://capetownwebdesign.github.io/site-supreme/",
-      "email": "kyle.n.wessels@gmail.com",
-      "image": "https://capetownwebdesign.github.io/site-supreme/assets/images/android-chrome-512x512.png",
+      "url": "https://lelik.co.za/",
+      "email": "hello@lelik.co.za",
+      "image": "https://lelik.co.za/assets/images/android-chrome-512x512.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Cape Town",
@@ -77,64 +79,22 @@
       ],
       "parentOrganization": { "@type": "Organization", "name": "D10 Solutions Group" },
       "knowsAbout": ["Web design", "Web development", "Booking systems", "Client portals", "Online stores"]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why are you called Lelik?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Lelik is Afrikaans for ugly. It is easy to remember, and with a name like that our work has to look good." }
-        },
-        {
-          "@type": "Question",
-          "name": "What does a project actually cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It depends on scope — a landing page costs far less than a booking system with a database behind it. You'll always get a clear quote before any work starts, no surprise line items after." }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does a website take to build?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Most business websites launch in 2–4 weeks from our first call. More complex builds — booking systems, portals — take longer, and we'll give you a real timeline once we know the scope." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I own the website once it's built?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The site, the code, and your content are yours. Our care plans cover maintenance and support, but you're never locked in." }
-        },
-        {
-          "@type": "Question",
-          "name": "What if I need changes after launch?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Small edits are covered under a care plan. Bigger additions — a new page, a booking feature — are scoped and quoted like any new project." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you handle hosting too?",
-          "acceptedAnswer": { "@type": "Answer", "text": "We don't host your website — we build it. We're happy to help you find the right hosting solution based on your website's requirements, budget and future needs. You own it. You control it. We build it." }
-        }
-      ]
     }
   ]
 }
 </script>
 
-<!-- Analytics + consent banner — loads GA only after consent (js/analytics.js) -->
+<!-- Analytics + consent banner: nothing loads until the visitor accepts (js/analytics.js) -->
 <script src="js/analytics.js" defer></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 </head>
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-FDRKDMXT3K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 
 <body id="top">
 
@@ -157,7 +117,7 @@
         <a href="#contact" class="btn btn--dark">Start a project</a>
       </nav>
 
-      <button id="menu-btn" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button type="button" id="menu-btn" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
           <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
         </svg>
@@ -205,7 +165,7 @@
 
         <div class="hero__actions">
           <a href="#contact" class="btn btn--primary">Start your project</a>
-          <a href="#work" class="btn btn--outline">See our work</a>
+          <a href="#services" class="btn btn--outline">See what we build</a>
         </div>
       </div>
 
@@ -323,21 +283,12 @@
     <section id="work" class="section" aria-labelledby="work-title">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow"><span lang="af">Ons werk</span> · Selected work</p>
+          <p class="eyebrow"><span lang="af">Ons werk</span> · Our work</p>
           <h2 id="work-title" class="section-heading__title">We're just getting started.</h2>
           <p class="section-heading__body">
-            No client sites live yet. Here's a design concept that shows how we work.
+            No client sites live yet. New design concepts are on the way.
           </p>
         </div>
-
-        <article class="work-card work-card--feature reveal">
-          <div class="work-card__body">
-            <p class="work-card__tag">Design concept · Sample content</p>
-            <h3 class="work-card__title">Jade’s Hair Salon</h3>
-            <p class="work-card__text">A concept page for a Cape Town salon: services, a hair-shade mirror you can try, and a demo booking form.</p>
-            <a class="btn btn--dark" href="samples/beauty/jades-hair-salon/" target="_blank" rel="noopener">View the concept<span class="work-card__hint"> (opens in a new tab)</span></a>
-          </div>
-        </article>
 
         <div class="founding-panel reveal">
           <span class="icon-badge icon-badge--mint founding-panel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" focusable="false"><path d="M12 3v18M5 8l7-5 7 5M5 8v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -427,10 +378,10 @@
           <div class="game-canvas-wrap">
             <canvas id="game-canvas" role="img" aria-label="Deploy Dash mini game: press space, tap, or click to jump over obstacles"></canvas>
 
-            <div id="game-overlay" class="game-overlay" role="button" tabindex="0">
-              <p id="game-overlay-title" class="game-overlay__title">Deploy Dash</p>
-              <p id="game-overlay-hint" class="game-overlay__hint">Tap, click, or press Space to start</p>
-            </div>
+            <button type="button" id="game-overlay" class="game-overlay">
+              <span id="game-overlay-title" class="game-overlay__title">Deploy Dash</span>
+              <span id="game-overlay-hint" class="game-overlay__hint">Tap or click to start</span>
+            </button>
           </div>
         </div>
 
@@ -488,7 +439,8 @@
         <p class="cta__body">
           Tell us what your business does and what you need the site to handle. We'll reply with next steps, not a sales pitch.
         </p>
-        <a href="mailto:kyle.n.wessels@gmail.com?subject=New%20website%20project" class="btn btn--primary">Start your project</a>
+        <a href="mailto:hello@lelik.co.za?subject=New%20website%20project" class="btn btn--primary">Start your project</a>
+        <p class="cta__email">No email app? Write to <span class="cta__address">hello@lelik.co.za</span></p>
       </div>
     </section>
 
@@ -508,6 +460,5 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/game.js" defer></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "56e27ca935cc48388c661148da7f215c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

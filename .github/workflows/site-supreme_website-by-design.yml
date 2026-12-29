@@ -3,10 +3,9 @@
 
 name: Build and deploy ASP.Net Core app to Azure Web App - Website-by-Design
 
+# Manual only: this builds a .NET app, but the site is static, so every push
+# run failed at "Build with dotnet". Delete this file if Azure is not used.
 on:
-  push:
-    branches:
-      - 'site-supreme'
   workflow_dispatch:
 
 jobs:
@@ -38,6 +37,7 @@ jobs:
   deploy:
     runs-on: windows-latest
     needs: build
+    permissions: {}
     
     steps:
       - name: Download artifact from build job
@@ -52,4 +52,4 @@ jobs:
           app-name: 'Website-by-Design'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_8E21295FBA774E70B2031CD091CF2D56 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_8E21295FBA774E70B2031CD091CF2D56 }}
