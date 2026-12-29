@@ -3,9 +3,20 @@
 ## Check before you push
     python3 .github/scripts/check_site.py
 
-## Deploy, update and roll back
-Work on a branch and open a pull request. Merging to `site-supreme` publishes
-the site. To roll back, use **Revert** on the merged pull request.
+## How changes reach the site
+GitHub is the only source for the site.
+
+1. Work on a branch and open a pull request. Cloudflare Pages builds a preview.
+2. Check the preview, then merge to `site-supreme`. Cloudflare Pages publishes it
+   to https://lelik.co.za.
+3. To roll back, use **Revert** on the merged pull request.
+
+Do not upload or deploy to Cloudflare by hand (dashboard uploads, `wrangler
+deploy`), or the live site stops matching this repository.
+
+Cloudflare account settings (DNS, email routing, redirects, analytics) are not
+stored in this repository. Agree a change before making it, then record it in this
+file.
 
 ## Adding a sample site
 Add a `work-card` in the "Our work" section of `index.html` and label it as a
