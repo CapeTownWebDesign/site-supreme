@@ -52,4 +52,4 @@ jobs:
           app-name: 'Website-by-Design'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_8E21295FBA774E70B2031CD091CF2D56 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_8E21295FBA774E70B2031CD091CF2D56 }}
