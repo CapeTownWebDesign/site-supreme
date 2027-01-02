@@ -19,8 +19,8 @@ stored in this repository. Agree a change before making it, then record it in th
 file.
 
 ## Adding a sample site
-Add a `work-card` in the "Our work" section of `index.html` and label it as a
-concept. `check_site.py` rejects links into the old `samples/` folder. Sites
+Add a `showcase` article in the "Our work" section of `index.html`, with its
+screenshots (WebP) in `assets/images/work/`, and label it as a concept. `check_site.py` rejects links into the old `samples/` folder. Sites
 built from template repositories live at their own URLs.
 
 ## Domain, email and analytics

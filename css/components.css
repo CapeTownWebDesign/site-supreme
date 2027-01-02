@@ -729,6 +729,67 @@
 }
 
 
+/* ---------- Showcase (Our Work design concepts) ---------- */
+
+#work .section-heading__title { text-wrap: balance; }
+.showcase { margin-bottom: var(--space-20); }
+
+.showcase__title {
+  font-size: var(--text-xl);
+  color: var(--color-ink);
+}
+
+.showcase__text {
+  max-width: 38rem;
+  margin-top: var(--space-2);
+  color: rgba(43, 46, 51, 0.75);
+}
+
+/* Desktop and phone sit side by side at matching heights, so neither hides the other. */
+.showcase__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 3.46fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  margin-top: var(--space-6);
+}
+.showcase--flip .showcase__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 3.46fr); }
+
+.showcase__screen,
+.showcase__shot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.showcase__phone {
+  width: 100%;
+  height: auto;
+  border: clamp(3px, 0.6vw, 7px) solid var(--color-ink);
+  border-radius: clamp(0.75rem, 2.4vw, 1.75rem);
+  box-shadow: var(--shadow-md);
+}
+.showcase--flip .showcase__phone { order: -1; }
+
+.showcase__details {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .showcase__details { grid-template-columns: repeat(2, 1fr); }
+}
+
+.showcase__caption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: rgba(43, 46, 51, 0.75);
+}
+
+
 /* ---------- Founding client panel (Our Work, pre-portfolio state) ---------- */
 
 .founding-panel {
